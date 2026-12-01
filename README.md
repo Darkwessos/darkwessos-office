@@ -29,7 +29,7 @@ Zid je glup. Čovjek razmišlja.
 
 ## Podaci i kompatibilnost
 
-Postojeći rukopisi, bilješke, revizije i stare tabele ostaju u lokalnoj bazi. Stari podaci se ne razvrstavaju automatski na ZID niti se brišu zbog promjene interfejsa. Sigurnosne kopije starijeg formata mogu se uvesti; nova kopija uključuje i papire i ručne niti.
+Postojeći rukopisi, bilješke, revizije i stare tabele ostaju u lokalnoj bazi. Stari podaci se ne razvrstavaju automatski na ZID niti se brišu zbog promjene interfejsa. Sigurnosne kopije starijeg formata mogu se uvesti; nova kopija (schema 3) uključuje i papire i ručne niti.
 
 `capacitor.config.json` ostaje nepromijenjen. Capacitor koristi lokalni bundle u `dist`.
 
