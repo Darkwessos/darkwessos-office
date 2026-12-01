@@ -21,7 +21,7 @@ Podaci ostaju lokalno u IndexedDB (Dexie). Koristi isti preglednik i istu adresu
 - **ZID** — papiri koje čovjek dodaje, uređuje i pomjera ručno.
 - **KANTA** — sklonjeni prizori i papiri. Sklanjanje nije brisanje; sadržaj se može vratiti.
 
-Nema automatskog povezivanja. Nema klasifikacije. Nema statusa koji tumače sadržaj. Nema predlaganja niti. Nema automatskog premještanja papira.
+Nema automatskog povezivanja, klasifikacije, tumačenja sadržaja, predlaganja niti ni automatskog premještanja papira. Stari moduli nisu dio aktivne aplikacije; stari zapisi ostaju sačuvani samo radi kompatibilnosti i sigurnosnih kopija.
 
 Niti se mogu zabilježiti samo ručno između dva izabrana papira. Svaka takva nit nosi oznaku **SUMNJA** i tekst koji je čovjek unio. Blizina i dodir nisu veza.
 
