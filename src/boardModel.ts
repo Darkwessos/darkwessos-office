@@ -1,7 +1,7 @@
 import type { SuspicionThread, WallPaper } from './db';
 
 export function movePaper(paper: WallPaper, dx: number, dy: number): WallPaper {
-  return { ...paper, x: Math.max(0, Math.min(0.9, paper.x + dx)), y: Math.max(0, Math.min(0.9, paper.y + dy)), updatedAt: Date.now() };
+  return { ...paper, x: Math.max(0, Math.min(0.58, paper.x + dx)), y: Math.max(0, Math.min(0.7, paper.y + dy)), updatedAt: Date.now() };
 }
 
 export function makeSuspicionThread(fromPaperId: string, toPaperId: string, note: string): SuspicionThread {
