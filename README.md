@@ -1,54 +1,37 @@
-> **Android nastavak:** vidi [ANDROID-REPORT.md](ANDROID-REPORT.md). Koristi `npm ci`; zaključane zavisnosti su provjerene u GitHub Actionsu. Prihvat na stvarnom Android uređaju ostaje PENDING.
+# STO — DARKWESSOS
 
-# DARKWESSOS Office — MVP 0.2
+ČOVJEK PROĐE. TRAG OSTANE.
 
-Prvi sprint: Pisac (BlockNote), lokalna Dexie baza, tri špila, vizuelni prompt,
-postojeća ilustracija Atlasa i potpuni JSON izvoz/uvoz. Nema AI servisa, cloud
-sinhronizacije, Kompasa ni TEXINE automatizacije u ovoj verziji.
+Lokalni sto. Tri površine: TEFTER, ZID i KANTA.
 
 ## Pokretanje
 
-Potreban je Node.js 24 i npm. U ovom folderu:
+Potreban je Node.js 24 i npm.
 
 ```bash
 npm ci
 npm run dev
 ```
 
-Otvorite adresu koju ispiše Vite. Koristite istu adresu i isti preglednik kako
-biste pristupali istim lokalnim podacima. Ovo nije APK.
+Podaci ostaju lokalno u IndexedDB (Dexie). Koristi isti preglednik i istu adresu za pristup istim podacima. Ovo nije APK. Za produkcijski build koristi `npm run build`.
 
-Za pripremljeni produkcijski build u `dist/` može se koristiti lokalni HTTP
-server (`python3 -m http.server 4173 --directory dist`). Ne otvarajte `index.html`
-preko file://. PWA instalacija/offline zahtijeva localhost ili HTTPS i dovršen
-prvi cache. Promjena hosta ili porta daje zasebnu lokalnu bazu.
+## Površine
 
-## Tok prvog sprinta
+- **TEFTER** — BlockNote. Tekst, slike i bilješke uz rukopis.
+- **ZID** — papiri koje čovjek dodaje, uređuje i pomjera ručno.
+- **KANTA** — sklonjeni prizori i papiri. Sklanjanje nije brisanje; sadržaj se može vratiti.
 
-1. Otvori Pisac, napravi prizor i upiši tekst; pričekaj „Sačuvano lokalno”.
-2. Radionica: odaberi likove i situaciju, opciono mjesto.
-3. Sastavi vizuelni prompt i sačuvaj prijedlog.
-4. Zatvori i ponovo otvori istu adresu. Provjeri zapis, odabire, prompt i prijedlog.
-5. Više: Izvezi kopiju. Uvoz traži potvrdu i ZAMJENJUJE cijelo lokalno stanje
-   kopijom, uključujući scene, revizije, bilješke, izvore, kartice, prijedloge
-   i aktivni kontekst. Sačuvaj aktuelnu kopiju prije uvoza.
-6. Uvezi i provjeri istovjetnost sadržaja i konteksta.
+Nema automatskog povezivanja, klasifikacije, tumačenja sadržaja, predlaganja niti ni automatskog premještanja papira. Stari moduli nisu dio aktivne aplikacije; stari zapisi ostaju sačuvani samo radi kompatibilnosti i sigurnosnih kopija.
 
-Atlas koristi dostavljenu ilustraciju `darkwessos-atlas-v0.1.webp`. Početni
-markeri i sažeti profili kartica su DEMO / VISUAL ONLY, ne kanonska geografija.
+Niti se mogu zabilježiti samo ručno između dva izabrana papira. Svaka takva nit nosi oznaku **SUMNJA** i tekst koji je čovjek unio. Blizina i dodir nisu veza.
 
-## Spremanje i kopija
+Zid je glup. Čovjek razmišlja.
 
-Svaki BlockNote događaj šalje snimak dokumenta u red upisa bez debounce timera.
-Promjena prostora i izvoz čekaju završetak upisa. Greška blokira dalje upise
-kako kasniji upis ne bi sakrio problem; „Ponovi spremanje” ponavlja ih redom.
-Indikator potvrđuje završenu transakciju, ne obećava zaštitu od brisanja podataka
-preglednika, kvara uređaja ili naglog prekida procesa usred nezavršenog upisa.
+## Podaci i kompatibilnost
 
-Revizija čuva prethodni sadržaj prije prvog uređivanja scene u sesiji i zatim
-najviše jednom u deset minuta uređivanja. Izvorni BlockNote JSON se čuva u kopiji;
-Markdown izvoz je dodatna čitljiva kopija. Stare kopije formata v1 mogu se uvesti;
-ranija scena/quick-note iz lokalnog Officea migrira se pri prvom otvaranju.
+Postojeći rukopisi, bilješke, revizije i stare tabele ostaju u lokalnoj bazi. Stari podaci se ne razvrstavaju automatski na ZID niti se brišu zbog promjene interfejsa. Sigurnosne kopije starijeg formata mogu se uvesti; nova kopija (schema 3) uključuje i papire i ručne niti.
+
+`capacitor.config.json` ostaje nepromijenjen. Capacitor koristi lokalni bundle u `dist`.
 
 ## Provjere
 
@@ -57,15 +40,4 @@ npm test
 npm run build
 ```
 
-Nova provjera pohrane koristi fake-indexeddb: dokazuje logiku, ne ponašanje
-pravog preglednika. Devet izvornih testova pilota ostaje u `tests/legacy` s
-izolovanim izvornim engine/seed fajlovima. Ti fajlovi nisu dio runtime aplikacije.
-Nodeov test runner dodatno broji nadređeni test kao jednu stavku.
-
-Build i testovi su izvršeni: 10 novih pojedinačnih provjera pohrane/teksta i 9 izvornih domenskih testova prolaze. Nadređeni test dodatno se broji u Node izvještaju. Browser/Android tok, mobilni render, stvarno gašenje
-preglednika i offline ponovno otvaranje NISU potvrđeni. Zbog blokiranog browser
-pristupa sprint ostaje PENDING_BROWSER_ACCEPTANCE. Ne uvoditi novu glavnu
-funkcionalnost dok prethodni tok ne prođe u stvarnom pregledniku.
-
-Izvor: dostavljeni Office v0.1 i Atlas/Karte materijali. USTAV, ROOT, instalirani
-pluginovi i repozitoriji nisu mijenjani.
+CI i stvarni Android uređaj moraju potvrditi build i ponašanje prije prihvata. Samo uspješan TypeScript build nije potvrda Android rada.

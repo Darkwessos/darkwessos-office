@@ -9,9 +9,9 @@ export default defineConfig(({ mode }) => ({
       registerType: 'prompt',
       includeAssets: ['icon.svg'],
       manifest: {
-        name: 'DARKWESSOS Office',
-        short_name: 'DARKWESSOS',
-        description: 'Radionica za književni i idejni razvoj svjetova.',
+        name: 'DARKWESSOS — STO',
+        short_name: 'STO',
+        description: 'Lokalni sto: TEFTER, ZID i KANTA.',
         lang: 'bs',
         theme_color: '#0D1A2D',
         background_color: '#0D1A2D',
