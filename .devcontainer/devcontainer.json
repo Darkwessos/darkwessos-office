@@ -1,0 +1,13 @@
+{
+  "name": "C⚡S⚡H Time Tube",
+  "image": "mcr.microsoft.com/devcontainers/python:1-3.12-bookworm",
+  "postCreateCommand": "python -m venv time-tube/.venv && time-tube/.venv/bin/python -m pip install -r time-tube/requirements.txt",
+  "postStartCommand": "bash time-tube/start.sh",
+  "forwardPorts": [4520],
+  "portsAttributes": {
+    "4520": {
+      "label": "Time Tube",
+      "onAutoForward": "notify"
+    }
+  }
+}
